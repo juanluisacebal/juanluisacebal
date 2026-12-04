@@ -1,0 +1,53 @@
+name: Badges y estadísticas
+
+# Generates the deploy badges and the "GitHub Stats" cards and publishes them on the
+# "output" branch, which always holds a single commit (force-push). That way main does
+# not get an automatic commit every time a badge changes, and has no history of them.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: badges
+  cancel-in-progress: false
+
+jobs:
+  badges:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate badges
+        env:
+          # Fine-grained read-only PAT (Actions: Read) on the deploy repos
+          GH_TOKEN: ${{ secrets.BADGES_TOKEN }}
+        run: bash scripts/badges.sh
+
+      - name: Generate statistics
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/stats.py "$GITHUB_REPOSITORY_OWNER" badges
+
+      - name: Publish to the output branch (single commit, only if something changed)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pub="$RUNNER_TEMP/output"
+          mkdir -p "$pub" && cp -r badges "$pub/"
+          cd "$pub"
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Badges y estadísticas"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth=1 "$remote" output 2>/dev/null \
+             && [ "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            echo "No changes"
+            exit 0
+          fi
+          git push -q -f "$remote" output
