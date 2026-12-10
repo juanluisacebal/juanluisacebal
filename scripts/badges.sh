@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Genera un SVG (en badges/) por cada workflow de los repos propios con CI/CD, con el
 # estado de su último run. Los repos se descubren solos: cualquier repo propio no archivado
-# (forks incluidos) con algún workflow activo en .github/workflows sale con sus badges. Se excluyen este mismo repo y los repos
+# y que no sea fork con algún workflow activo en .github/workflows sale con sus badges. Se excluyen este mismo repo y los repos
 # de trabajo, que son los submódulos de GIT_TRABAJOS en key (y sus submódulos).
 # Además escribe badges/list.tsv (id, etiqueta, repo, workflow) para generar el README.
 #
@@ -60,7 +60,7 @@ excluded() { grep -qxF "$1" <<<"$EXCLUDE"; }
 
 # --- Repos con CI/CD ------------------------------------------------------------------
 repos=$(gh api --paginate "user/repos?affiliation=owner&per_page=100" \
-          --jq '.[] | select((.archived | not) and .owner.login == "'"$OWNER"'") | .name' | sort)
+          --jq '.[] | select((.fork | not) and (.archived | not) and .owner.login == "'"$OWNER"'") | .name' | sort)
 
 # Workflows propios (.github/workflows) activos del repo, separados por espacios.
 workflows_of() {

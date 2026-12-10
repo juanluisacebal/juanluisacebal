@@ -152,10 +152,6 @@ Estado del último despliegue de cada proyecto con CI/CD (se actualiza cada 15 m
 [![openclaw](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/openclaw.svg)](https://github.com/juanluisacebal/com.juanluisacebal.openclaw/actions/workflows/deploy.yml)
 [![amz](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/amz.svg)](https://github.com/juanluisacebal/amz/actions/workflows/main_pruebaweaccc.yml)
 [![mis_composes](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/mis_composes.svg)](https://github.com/juanluisacebal/mis_composes/actions/workflows/deploy.yml)
-[![owlet](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/owlet.svg)](https://github.com/juanluisacebal/owlet/actions/workflows/cron.yml)
-[![snowflake-datalake](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/snowflake-datalake.svg)](https://github.com/juanluisacebal/snowflake-datalake/actions/workflows/deploy.yml)
-[![snowflake-datalake-generate_ddl_diagrams](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/snowflake-datalake-generate_ddl_diagrams.svg)](https://github.com/juanluisacebal/snowflake-datalake/actions/workflows/generate_ddl_diagrams.yml)
-[![snowflake-datalake-zip_backup](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/snowflake-datalake-zip_backup.svg)](https://github.com/juanluisacebal/snowflake-datalake/actions/workflows/zip_backup.yml)
 <!-- BADGES:END -->
 
 </div>
