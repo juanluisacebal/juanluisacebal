@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Genera un SVG (en badges/) por cada repo propio con CI/CD, con el estado del último run.
-# Los repos se descubren solos: cualquier repo propio (no fork, no archivado) con algún
-# workflow en .github/workflows sale con su badge. Se excluyen este mismo repo y los repos
+# Genera un SVG (en badges/) por cada workflow de los repos propios con CI/CD, con el
+# estado de su último run. Los repos se descubren solos: cualquier repo propio no archivado
+# (forks incluidos) con algún workflow activo en .github/workflows sale con sus badges. Se excluyen este mismo repo y los repos
 # de trabajo, que son los submódulos de GIT_TRABAJOS en key (y sus submódulos).
 # Además escribe badges/list.tsv (id, etiqueta, repo, workflow) para generar el README.
 #
@@ -19,7 +19,7 @@ SELF="${GITHUB_REPOSITORY:-$OWNER/juanluisacebal}"
 SELF="${SELF#*/}"
 
 # Repos con id, etiqueta o workflow propios (salen primero y en este orden).
-# El resto toma id y etiqueta del nombre del repo y, como workflow, deploy.yml si existe
+# El resto toma id y etiqueta del nombre del repo y, como workflow principal, deploy.yml si existe
 # o el del último run.
 # repo | id | etiqueta | workflow ("" = automático)
 OVERRIDES=(
@@ -60,7 +60,7 @@ excluded() { grep -qxF "$1" <<<"$EXCLUDE"; }
 
 # --- Repos con CI/CD ------------------------------------------------------------------
 repos=$(gh api --paginate "user/repos?affiliation=owner&per_page=100" \
-          --jq '.[] | select((.fork | not) and (.archived | not) and .owner.login == "'"$OWNER"'") | .name' | sort)
+          --jq '.[] | select((.archived | not) and .owner.login == "'"$OWNER"'") | .name' | sort)
 
 # Workflows propios (.github/workflows) activos del repo, separados por espacios.
 workflows_of() {
@@ -102,6 +102,11 @@ for repo in $ordered; do
     fi
   fi
   add "$repo" "$id" "$label" "$wf"
+  # El resto de workflows del repo, cada uno con su badge ("<etiqueta> · <workflow>").
+  for w in $wfs; do
+    [ "$w" = "$wf" ] && continue
+    add "$repo" "$id-${w%.*}" "$label · ${w%.*}" "$w"
+  done
 done
 mv "$OUT/list.tsv.tmp" "$OUT/list.tsv"
 

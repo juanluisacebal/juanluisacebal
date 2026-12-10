@@ -142,14 +142,20 @@ Estado del último despliegue de cada proyecto con CI/CD (se actualiza cada 15 m
 [![grafana](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/grafana.svg)](https://github.com/juanluisacebal/grafana/actions/workflows/deploy.yml)
 [![admin-panel](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/admin-panel.svg)](https://github.com/juanluisacebal/com.juanluisacebal.admin-panel/actions/workflows/deploy.yml)
 [![chooseyourbed](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/chooseyourbed.svg)](https://github.com/juanluisacebal/chooseyourbed-com/actions/workflows/deploy.yml)
+[![chooseyourbed-ses-prueba](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/chooseyourbed-ses-prueba.svg)](https://github.com/juanluisacebal/chooseyourbed-com/actions/workflows/ses-prueba.yml)
 [![reserva-tu-vuelo](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/reserva-tu-vuelo.svg)](https://github.com/juanluisacebal/reserva-tu-vuelo/actions/workflows/deploy.yml)
 [![nexo-finder](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/nexo-finder.svg)](https://github.com/juanluisacebal/mis-apps-macos/actions/workflows/nexo.yml)
+[![nexo-finder-nexo-release](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/nexo-finder-nexo-release.svg)](https://github.com/juanluisacebal/mis-apps-macos/actions/workflows/nexo-release.yml)
 [![web-astro](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/web-astro.svg)](https://github.com/juanluisacebal/juanluisacebal.com-astro/actions/workflows/deploy.yml)
 [![streamlit-apps](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/streamlit-apps.svg)](https://github.com/juanluisacebal/streamlit-apps/actions/workflows/deploy.yml)
 [![n8n](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/n8n.svg)](https://github.com/juanluisacebal/com.juanluisacebal.n8n/actions/workflows/deploy.yml)
 [![openclaw](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/openclaw.svg)](https://github.com/juanluisacebal/com.juanluisacebal.openclaw/actions/workflows/deploy.yml)
 [![amz](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/amz.svg)](https://github.com/juanluisacebal/amz/actions/workflows/main_pruebaweaccc.yml)
 [![mis_composes](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/mis_composes.svg)](https://github.com/juanluisacebal/mis_composes/actions/workflows/deploy.yml)
+[![owlet](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/owlet.svg)](https://github.com/juanluisacebal/owlet/actions/workflows/cron.yml)
+[![snowflake-datalake](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/snowflake-datalake.svg)](https://github.com/juanluisacebal/snowflake-datalake/actions/workflows/deploy.yml)
+[![snowflake-datalake-generate_ddl_diagrams](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/snowflake-datalake-generate_ddl_diagrams.svg)](https://github.com/juanluisacebal/snowflake-datalake/actions/workflows/generate_ddl_diagrams.yml)
+[![snowflake-datalake-zip_backup](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/snowflake-datalake-zip_backup.svg)](https://github.com/juanluisacebal/snowflake-datalake/actions/workflows/zip_backup.yml)
 <!-- BADGES:END -->
 
 </div>
