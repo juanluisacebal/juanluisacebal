@@ -3,6 +3,8 @@ name: Badges y estadísticas
 # Generates the deploy badges and the "GitHub Stats" cards and publishes them on the
 # "output" branch, which always holds a single commit (force-push). That way main does
 # not get an automatic commit every time a badge changes, and has no history of them.
+# The repos are discovered automatically (see scripts/badges.sh); main only gets a commit
+# when the list of repos in the README changes.
 on:
   schedule:
     - cron: "*/15 * * * *"
@@ -26,6 +28,18 @@ jobs:
           # Fine-grained read-only PAT (Actions: Read) on the deploy repos
           GH_TOKEN: ${{ secrets.BADGES_TOKEN }}
         run: bash scripts/badges.sh
+
+      - name: Update the badge list in the README (commits only when repos are added or removed)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$(python3 scripts/readme_badges.py "$GITHUB_REPOSITORY_OWNER" "${GITHUB_REPOSITORY#*/}")" = changed ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "README: lista de badges actualizada" README.md
+            git pull -q --rebase origin main
+            git push -q origin HEAD:main
+          fi
 
       - name: Generate statistics
         env:
