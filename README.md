@@ -133,10 +133,11 @@ Configuración completa de hogar inteligente con automatizaciones, integraciones
 
 ## Mis Badges
 
-Estado del último despliegue de cada proyecto (se actualiza cada 15 min).
+Estado del último despliegue de cada proyecto con CI/CD (se actualiza cada 15 min; los repos nuevos salen solos).
 
 <div align="center">
 
+<!-- BADGES:START -->
 [![airflow-server](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/airflow-server.svg)](https://github.com/juanluisacebal/airflow-server/actions/workflows/deploy.yml)
 [![grafana](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/grafana.svg)](https://github.com/juanluisacebal/grafana/actions/workflows/deploy.yml)
 [![admin-panel](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/admin-panel.svg)](https://github.com/juanluisacebal/com.juanluisacebal.admin-panel/actions/workflows/deploy.yml)
@@ -145,7 +146,11 @@ Estado del último despliegue de cada proyecto (se actualiza cada 15 min).
 [![nexo-finder](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/nexo-finder.svg)](https://github.com/juanluisacebal/mis-apps-macos/actions/workflows/nexo.yml)
 [![web-astro](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/web-astro.svg)](https://github.com/juanluisacebal/juanluisacebal.com-astro/actions/workflows/deploy.yml)
 [![streamlit-apps](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/streamlit-apps.svg)](https://github.com/juanluisacebal/streamlit-apps/actions/workflows/deploy.yml)
-[![snowflake-datalake](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/snowflake-datalake.svg)](https://github.com/juanluisacebal/snowflake-datalake_v2/actions/workflows/deploy.yml)
+[![n8n](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/n8n.svg)](https://github.com/juanluisacebal/com.juanluisacebal.n8n/actions/workflows/deploy.yml)
+[![openclaw](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/openclaw.svg)](https://github.com/juanluisacebal/com.juanluisacebal.openclaw/actions/workflows/deploy.yml)
+[![amz](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/amz.svg)](https://github.com/juanluisacebal/amz/actions/workflows/main_pruebaweaccc.yml)
+[![mis_composes](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/mis_composes.svg)](https://github.com/juanluisacebal/mis_composes/actions/workflows/deploy.yml)
+<!-- BADGES:END -->
 
 </div>
 
