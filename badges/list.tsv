@@ -1,0 +1,30 @@
+airflow-server	Airflow	airflow-server	deploy.yml
+grafana	Grafana	grafana	deploy.yml
+admin-panel	Admin panel	com.juanluisacebal.admin-panel	deploy.yml
+chooseyourbed	ChooseYourBed	chooseyourbed-com	deploy.yml
+chooseyourbed-ses-prueba	ChooseYourBed · ses-prueba	chooseyourbed-com	ses-prueba.yml
+reserva-tu-vuelo	Reserva tu vuelo	reserva-tu-vuelo	deploy.yml
+nexo-finder	Nexo Finder	mis-apps-macos	nexo.yml
+nexo-finder-nexo-release	Nexo Finder · nexo-release	mis-apps-macos	nexo-release.yml
+web-astro	juanluisacebal.com	juanluisacebal.com-astro	deploy.yml
+streamlit-apps	Streamlit apps	streamlit-apps	deploy.yml
+n8n	n8n	com.juanluisacebal.n8n	deploy.yml
+openclaw	OpenClaw	com.juanluisacebal.openclaw	deploy.yml
+amz	amz	amz	main_pruebaweaccc.yml
+ci-workflows	ci-workflows	ci-workflows	servicio.yml
+dataiku	dataiku	com.juanluisacebal.dataiku	deploy.yml
+fin	fin	com.juanluisacebal.fin	deploy.yml
+headlamp	headlamp	com.juanluisacebal.headlamp	deploy.yml
+jenkins	jenkins	com.juanluisacebal.jenkins	deploy.yml
+mlflow	mlflow	com.juanluisacebal.mlflow	deploy.yml
+infra	infra	infra	validar.yml
+infra-alta-servidor	infra · alta-servidor	infra	alta-servidor.yml
+infra-aplicar	infra · aplicar	infra	aplicar.yml
+infra-desplegar	infra · desplegar	infra	desplegar.yml
+infra-failover	infra · failover	infra	failover.yml
+infra-imagen-nodo	infra · imagen-nodo	infra	imagen-nodo.yml
+infra-k3s	infra · k3s	infra	k3s.yml
+infra-reconciliar	infra · reconciliar	infra	reconciliar.yml
+infra-vaciar-servidor	infra · vaciar-servidor	infra	vaciar-servidor.yml
+infra-vigilante	infra · vigilante	infra	vigilante.yml
+mis_composes	mis_composes	mis_composes	deploy.yml
