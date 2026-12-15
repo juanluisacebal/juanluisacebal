@@ -31,6 +31,7 @@ Estado del último despliegue de cada proyecto con CI/CD (se actualiza cada 15 m
 [![infra-desplegar](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-desplegar.svg)](https://github.com/juanluisacebal/infra/actions/workflows/desplegar.yml)
 [![infra-failover](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-failover.svg)](https://github.com/juanluisacebal/infra/actions/workflows/failover.yml)
 [![infra-imagen-nodo](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-imagen-nodo.svg)](https://github.com/juanluisacebal/infra/actions/workflows/imagen-nodo.yml)
+[![infra-reloj](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-reloj.svg)](https://github.com/juanluisacebal/infra/actions/workflows/reloj.yml)
 [![infra-vaciar-servidor](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-vaciar-servidor.svg)](https://github.com/juanluisacebal/infra/actions/workflows/vaciar-servidor.yml)
 [![infra-validar](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-validar.svg)](https://github.com/juanluisacebal/infra/actions/workflows/validar.yml)
 [![infra-vigilante](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-vigilante.svg)](https://github.com/juanluisacebal/infra/actions/workflows/vigilante.yml)
