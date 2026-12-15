@@ -20,7 +20,6 @@ Estado del último despliegue de cada proyecto con CI/CD (se actualiza cada 15 m
 [![ci-workflows](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/ci-workflows.svg)](https://github.com/juanluisacebal/ci-workflows/actions/workflows/servicio.yml)
 [![dataiku](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/dataiku.svg)](https://github.com/juanluisacebal/com.juanluisacebal.dataiku/actions/workflows/deploy.yml)
 [![fin](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/fin.svg)](https://github.com/juanluisacebal/com.juanluisacebal.fin/actions/workflows/deploy.yml)
-[![headlamp](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/headlamp.svg)](https://github.com/juanluisacebal/com.juanluisacebal.headlamp/actions/workflows/deploy.yml)
 [![jenkins](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/jenkins.svg)](https://github.com/juanluisacebal/com.juanluisacebal.jenkins/actions/workflows/deploy.yml)
 [![mlflow](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/mlflow.svg)](https://github.com/juanluisacebal/com.juanluisacebal.mlflow/actions/workflows/deploy.yml)
 [![es.pazyesperanzaalbacete](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/es.pazyesperanzaalbacete.svg)](https://github.com/juanluisacebal/es.pazyesperanzaalbacete/actions/workflows/deploy.yml)
