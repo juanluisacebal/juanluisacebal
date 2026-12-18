@@ -17,6 +17,7 @@ Estado del último despliegue de cada proyecto con CI/CD (se actualiza cada 15 m
 [![streamlit-apps](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/streamlit-apps.svg)](https://github.com/juanluisacebal/streamlit-apps/actions/workflows/deploy.yml)
 [![n8n](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/n8n.svg)](https://github.com/juanluisacebal/com.juanluisacebal.n8n/actions/workflows/deploy.yml)
 [![openclaw](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/openclaw.svg)](https://github.com/juanluisacebal/com.juanluisacebal.openclaw/actions/workflows/deploy.yml)
+[![airflow_mis_dags](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/airflow_mis_dags.svg)](https://github.com/juanluisacebal/airflow_mis_dags/actions/workflows/ci.yml)
 [![ci-workflows](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/ci-workflows.svg)](https://github.com/juanluisacebal/ci-workflows/actions/workflows/servicio.yml)
 [![dataiku](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/dataiku.svg)](https://github.com/juanluisacebal/com.juanluisacebal.dataiku/actions/workflows/deploy.yml)
 [![fin](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/fin.svg)](https://github.com/juanluisacebal/com.juanluisacebal.fin/actions/workflows/deploy.yml)
