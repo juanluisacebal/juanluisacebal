@@ -46,6 +46,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/stats.py "$GITHUB_REPOSITORY_OWNER" badges
 
+      - name: GitHub Actions usage of the month
+        env:
+          # Same PAT, with the "Plan" user permission (read) for the billing usage report
+          GH_TOKEN: ${{ secrets.BADGES_TOKEN }}
+        run: python3 scripts/actions_usage.py "$GITHUB_REPOSITORY_OWNER" badges
+
       - name: Publish to the output branch (single commit, only if something changed)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
