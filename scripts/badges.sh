@@ -28,7 +28,7 @@ OVERRIDES=(
   "com.juanluisacebal.admin-panel|admin-panel|Admin panel|deploy.yml"
   "chooseyourbed-com|chooseyourbed|ChooseYourBed|deploy.yml"
   "reserva-tu-vuelo|reserva-tu-vuelo|Reserva tu vuelo|deploy.yml"
-  "mis-apps-macos|nexo-finder|Nexo Finder|nexo.yml"
+  "mis-apps-macos|nexo-remote|Nexo Remote|nexo.yml"
   "juanluisacebal.com-astro|web-astro|juanluisacebal.com|deploy.yml"
   "streamlit-apps|streamlit-apps|Streamlit apps|deploy.yml"
   "com.juanluisacebal.n8n|n8n|n8n|deploy.yml"
