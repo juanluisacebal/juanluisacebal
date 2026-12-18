@@ -81,6 +81,12 @@ top = sorted(by_repo.items(), key=lambda kv: -kv[1])[:4]
 print(f"actions: report={'ok' if report is not None else 'error'} items={len(items)} "
       f"total={total:.0f} billable={billable:.0f} plan={plan} included={included} pct={pct:.1f}")
 print("top:", top)  # public names only
+amounts = {k: round(sum(float(i.get(k, 0) or 0) for i in items), 2)
+           for k in ("grossAmount", "discountAmount", "netAmount")}
+skus: dict[str, float] = {}
+for i in items:
+    skus[i.get("sku", "?")] = skus.get(i.get("sku", "?"), 0) + float(i.get("quantity", 0) or 0)
+print("amounts (USD):", amounts, "by sku:", skus)
 
 # --- SVG (tokyonight colours, like stats.py) -----------------------------------------
 BG, TITLE, TEXT, ICON, MUTED = "#1a1b27", "#70a5fd", "#38bdae", "#bf91f3", "#a9b1d6"
