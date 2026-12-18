@@ -7,12 +7,14 @@ which needs a token with the "Plan" user permission (read). If the report cannot
 read, the card says "sin datos" instead of failing the whole workflow.
 
 The card shows every GitHub-hosted runner minute of the month, the repos that used
-the most, and a bar with the share of the plan's included minutes already used
-(only private repos consume them; macOS and Windows count x10 and x2).
+the most, and a bar with the share of the plan's included usage already spent. The
+allowance is in dollars ($12 Free, $18 Pro: 2,000 / 3,000 Linux minutes at $0.006), and
+only private repos spend it, so the bar is the gross amount of the private repos over
+that allowance (that way macOS, Windows and ARM minutes weigh what they cost).
 Self-hosted runners are not in the report.
 
 Usage: GH_TOKEN=... python3 scripts/actions_usage.py <user> <output_folder>
-Env: ACTIONS_INCLUDED_MINUTES overrides the included minutes (default: by plan).
+Env: ACTIONS_INCLUDED_USD overrides the monthly allowance in dollars (default: by plan).
 """
 import datetime as dt
 import json
@@ -25,7 +27,7 @@ USER, OUT = sys.argv[1], sys.argv[2]
 NOW = dt.datetime.now(dt.timezone.utc)
 MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
           "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
-INCLUDED_BY_PLAN = {"free": 2000, "pro": 3000}
+INCLUDED_USD_BY_PLAN = {"free": 12.0, "pro": 18.0}
 
 
 def gh(path: str):
@@ -34,11 +36,6 @@ def gh(path: str):
         print(f"gh api {path}: {r.stderr.strip()}", file=sys.stderr)
         return None
     return json.loads(r.stdout)
-
-
-def multiplier(sku: str) -> int:
-    s = sku.lower()
-    return 10 if "macos" in s else 2 if "windows" in s else 1
 
 
 def fmt(n: float) -> str:
@@ -62,7 +59,7 @@ for page in range(1, 11):
         break
 
 total = 0.0          # all hosted-runner minutes, as reported
-billable = 0.0       # private repos, weighted by the runner multiplier
+billable = 0.0       # gross amount (USD) of the private repos
 by_repo: dict[str, float] = {}
 for i in items:
     q = float(i.get("quantity", i.get("grossQuantity", 0)) or 0)
@@ -71,15 +68,15 @@ for i in items:
     shown = repo if repo in public else "repos privados"
     by_repo[shown] = by_repo.get(shown, 0) + q
     if repo not in public:
-        billable += q * multiplier(i.get("sku", ""))
+        billable += float(i.get("grossAmount", 0) or 0)
 
 plan = ((gh("user") or {}).get("plan") or {}).get("name", "free")
-included = int(os.environ.get("ACTIONS_INCLUDED_MINUTES") or INCLUDED_BY_PLAN.get(plan, 2000))
+included = float(os.environ.get("ACTIONS_INCLUDED_USD") or INCLUDED_USD_BY_PLAN.get(plan, 12.0))
 pct = 100 * billable / included if included else 0
 top = sorted(by_repo.items(), key=lambda kv: -kv[1])[:4]
 
 print(f"actions: report={'ok' if report is not None else 'error'} items={len(items)} "
-      f"total={total:.0f} billable={billable:.0f} plan={plan} included={included} pct={pct:.1f}")
+      f"total={total:.0f} billable_usd={billable:.2f} plan={plan} included_usd={included} pct={pct:.1f}")
 print("top:", top)  # public names only
 amounts = {k: round(sum(float(i.get(k, 0) or 0) for i in items), 2)
            for k in ("grossAmount", "discountAmount", "netAmount")}
