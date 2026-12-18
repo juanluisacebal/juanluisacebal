@@ -24,6 +24,7 @@ Estado del último despliegue de cada proyecto con CI/CD (se actualiza cada 15 m
 [![jenkins](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/jenkins.svg)](https://github.com/juanluisacebal/com.juanluisacebal.jenkins/actions/workflows/deploy.yml)
 [![mlflow](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/mlflow.svg)](https://github.com/juanluisacebal/com.juanluisacebal.mlflow/actions/workflows/deploy.yml)
 [![es.pazyesperanzaalbacete](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/es.pazyesperanzaalbacete.svg)](https://github.com/juanluisacebal/es.pazyesperanzaalbacete/actions/workflows/deploy.yml)
+[![es.pazyesperanzaalbacete-espejo](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/es.pazyesperanzaalbacete-espejo.svg)](https://github.com/juanluisacebal/es.pazyesperanzaalbacete/actions/workflows/espejo.yml)
 [![infra](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra.svg)](https://github.com/juanluisacebal/infra/actions/workflows/desplegar.yml)
 [![infra-alta-servidor](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-alta-servidor.svg)](https://github.com/juanluisacebal/infra/actions/workflows/alta-servidor.yml)
 [![infra-amplify](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-amplify.svg)](https://github.com/juanluisacebal/infra/actions/workflows/amplify.yml)
