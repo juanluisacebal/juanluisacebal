@@ -7,7 +7,7 @@ name: Badges y estadísticas
 # when the list of repos in the README changes.
 on:
   schedule:
-    - cron: "0 */2 * * *"  # cada 2 horas en diciembre (ahorro de minutos de Actions)
+    - cron: "0 6 * * 1"  # una vez por semana, los lunes (ahorro de minutos de Actions); a mano con «Run workflow»
   workflow_dispatch:
 
 permissions:
