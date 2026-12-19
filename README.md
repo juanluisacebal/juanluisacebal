@@ -1,6 +1,6 @@
 ## Mis Badges
 
-Minutos de GitHub Actions del mes y estado del último despliegue de cada proyecto con CI/CD (se actualiza cada 15 min; los repos nuevos salen solos).
+Minutos de GitHub Actions del mes y estado del último despliegue de cada proyecto con CI/CD (se actualiza cada hora; los repos nuevos salen solos).
 
 <div align="center">
 
