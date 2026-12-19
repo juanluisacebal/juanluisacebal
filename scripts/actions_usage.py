@@ -10,7 +10,9 @@ The card shows every GitHub-hosted runner minute of the month, the repos that us
 the most, and a bar with the share of the plan's included usage already spent. The
 allowance is in dollars ($12 Free, $18 Pro: 2,000 / 3,000 Linux minutes at $0.006), and
 only private repos spend it, so the bar is the gross amount of the private repos over
-that allowance (that way macOS, Windows and ARM minutes weigh what they cost).
+that allowance (that way macOS, Windows and ARM minutes weigh what they cost). It is a
+slight overestimate: GitHub also counts some private-repo usage as free (in 12/2026 the
+billing page said $17.32 of the $18 used while this gave $19.36).
 Self-hosted runners are not in the report.
 
 Usage: GH_TOKEN=... python3 scripts/actions_usage.py <user> <output_folder>
@@ -90,16 +92,6 @@ skus: dict[str, float] = {}
 for i in items:
     skus[i.get("sku", "?")] = skus.get(i.get("sku", "?"), 0) + float(i.get("quantity", 0) or 0)
 print("amounts (USD):", amounts, "by sku:", skus)
-own: dict[str, list] = {}
-for i in items:
-    full = i.get("repositoryName") or ""
-    o = full.split("/")[0] if "/" in full else "(sin owner)"
-    k = f"{o} {'publico' if full.split('/')[-1] in public else 'privado'}"
-    a = own.setdefault(k, [0.0, 0.0, 0.0])
-    a[0] += float(i.get("quantity", 0) or 0); a[1] += float(i.get("grossAmount", 0) or 0)
-    a[2] += float(i.get("discountAmount", 0) or 0)
-print("by owner/visibility [min, gross, discount]:", {k: [round(x, 2) for x in v] for k, v in own.items()})
-print("sample item keys:", sorted(items[0].keys()) if items else None)
 
 # --- SVG (tokyonight colours, like stats.py) -----------------------------------------
 BG, TITLE, TEXT, ICON, MUTED = "#1a1b27", "#70a5fd", "#38bdae", "#bf91f3", "#a9b1d6"
@@ -130,7 +122,7 @@ else:
         y += 22
     color = TEXT if pct < 70 else "#e0af68" if pct < 90 else "#f7768e"
     y += 8
-    body += t(25, y, f"Minutos incluidos del plan: {fmt(pct)} %", 12, color, "600")
+    body += t(25, y, f"Uso incluido del plan: ~{fmt(pct)} %", 12, color, "600")
     y += 10
     body += f'<rect x="25" y="{y}" width="{W - 50}" height="8" rx="4" fill="#2a2e42"/>'
     body += (f'<rect x="25" y="{y}" width="{(W - 50) * min(pct, 100) / 100:.1f}" '
