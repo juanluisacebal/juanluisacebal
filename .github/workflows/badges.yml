@@ -30,6 +30,8 @@ jobs:
         run: bash scripts/badges.sh
 
       - name: Update the badge list in the README (commits only when repos are added or removed)
+        # Only from main: on another branch the rebase + push to main would carry its commits
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
