@@ -51,12 +51,18 @@ items = [
 
 # Private repo names never reach the card (they can be client work): they are summed
 # under "repos privados". Anything not known to be public counts as private.
-public = set()
+public, known = set(), set()
 for page in range(1, 11):
     repos = gh(f"user/repos?affiliation=owner&per_page=100&page={page}") or []
     public |= {r["name"] for r in repos if not r.get("private")}
+    known |= {r["name"] for r in repos}
     if len(repos) < 100:
         break
+# Repos renamed or transferred since they ran: the API follows the redirect.
+for name in {(i.get("repositoryName") or "").split("/")[-1] for i in items} - known - {""}:
+    r = gh(f"repos/{USER}/{name}")
+    if r and not r.get("private"):
+        public.add(name)
 
 total = 0.0          # all hosted-runner minutes, as reported
 billable = 0.0       # gross amount (USD) of the private repos
