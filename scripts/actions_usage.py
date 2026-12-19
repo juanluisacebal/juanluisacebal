@@ -84,6 +84,16 @@ skus: dict[str, float] = {}
 for i in items:
     skus[i.get("sku", "?")] = skus.get(i.get("sku", "?"), 0) + float(i.get("quantity", 0) or 0)
 print("amounts (USD):", amounts, "by sku:", skus)
+own: dict[str, list] = {}
+for i in items:
+    full = i.get("repositoryName") or ""
+    o = full.split("/")[0] if "/" in full else "(sin owner)"
+    k = f"{o} {'publico' if full.split('/')[-1] in public else 'privado'}"
+    a = own.setdefault(k, [0.0, 0.0, 0.0])
+    a[0] += float(i.get("quantity", 0) or 0); a[1] += float(i.get("grossAmount", 0) or 0)
+    a[2] += float(i.get("discountAmount", 0) or 0)
+print("by owner/visibility [min, gross, discount]:", {k: [round(x, 2) for x in v] for k, v in own.items()})
+print("sample item keys:", sorted(items[0].keys()) if items else None)
 
 # --- SVG (tokyonight colours, like stats.py) -----------------------------------------
 BG, TITLE, TEXT, ICON, MUTED = "#1a1b27", "#70a5fd", "#38bdae", "#bf91f3", "#a9b1d6"
