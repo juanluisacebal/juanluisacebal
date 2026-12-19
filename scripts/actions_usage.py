@@ -116,7 +116,7 @@ else:
     peak = top[0][1] if top else 1
     for repo, q in top:
         body += t(25, y, repo[:28], 12, MUTED)
-        bw = 150 * q / peak if peak else 0
+        bw = 120 * q / peak if peak else 0
         body += f'<rect x="200" y="{y - 9}" width="{bw:.1f}" height="8" rx="4" fill="{ICON}"/>'
         body += t(W - 25, y, fmt(q), 12, MUTED, "400", "end")
         y += 22
