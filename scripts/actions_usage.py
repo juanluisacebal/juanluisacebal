@@ -10,7 +10,9 @@ The card shows every GitHub-hosted runner minute of the month, the repos that us
 the most, and a bar with the share of the plan's included usage already spent. The
 allowance is in dollars ($12 Free, $18 Pro: 2,000 / 3,000 Linux minutes at $0.006), and
 only private repos spend it, so the bar is the gross amount of the private repos over
-that allowance (that way macOS, Windows and ARM minutes weigh what they cost). It is a
+that allowance (that way macOS, Windows and ARM minutes weigh what they cost).
+A traffic light compares it with the month's pace: on day D of N, D/N of the allowance
+is "on pace"; within +-20 % of that is orange, above red, below green. It is a
 slight overestimate: GitHub also counts some private-repo usage as free (in 12/2026 the
 billing page said $17.32 of the $18 used while this gave $19.36).
 Self-hosted runners are not in the report.
@@ -18,6 +20,7 @@ Self-hosted runners are not in the report.
 Usage: GH_TOKEN=... python3 scripts/actions_usage.py <user> <output_folder>
 Env: ACTIONS_INCLUDED_USD overrides the monthly allowance in dollars (default: by plan).
 """
+import calendar
 import datetime as dt
 import json
 import os
@@ -83,8 +86,14 @@ included = float(os.environ.get("ACTIONS_INCLUDED_USD") or INCLUDED_USD_BY_PLAN.
 pct = 100 * billable / included if included else 0
 top = sorted(by_repo.items(), key=lambda kv: -kv[1])[:4]
 
+days = calendar.monthrange(NOW.year, NOW.month)[1]
+expected_pct = 100 * NOW.day / days          # share of the allowance "due" by today
+pace = 100 * pct / expected_pct              # 100 = exactly on pace
+pace_state = "verde" if pace < 80 else "naranja" if pace <= 120 else "rojo"
+
 print(f"actions: report={'ok' if report is not None else 'error'} items={len(items)} "
       f"total={total:.0f} billable_usd={billable:.2f} plan={plan} included_usd={included} pct={pct:.1f}")
+print(f"pace: day {NOW.day}/{days} expected={expected_pct:.1f}% pace={pace:.0f}% -> {pace_state}")
 print("top:", top)  # public names only
 amounts = {k: round(sum(float(i.get(k, 0) or 0) for i in items), 2)
            for k in ("grossAmount", "discountAmount", "netAmount")}
@@ -95,6 +104,7 @@ print("amounts (USD):", amounts, "by sku:", skus)
 
 # --- SVG (tokyonight colours, like stats.py) -----------------------------------------
 BG, TITLE, TEXT, ICON, MUTED = "#1a1b27", "#70a5fd", "#38bdae", "#bf91f3", "#a9b1d6"
+GREEN, ORANGE, RED = "#9ece6a", "#ff9e64", "#f7768e"
 FONT = "font-family=\"'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif\""
 W = 400
 month = f"{MONTHS[NOW.month - 1]} {NOW.year}"
@@ -120,14 +130,22 @@ else:
         body += f'<rect x="185" y="{y - 9}" width="{bw:.1f}" height="8" rx="4" fill="{ICON}"/>'
         body += t(W - 25, y, fmt(q), 12, MUTED, "400", "end")
         y += 22
-    color = TEXT if pct < 70 else "#e0af68" if pct < 90 else "#f7768e"
+    # Pace: on day D of a month with N days, the "fair" share of the allowance is D/N.
+    # Within +-20 % of it is orange, above is red, below is green.
+    color = {"verde": GREEN, "naranja": ORANGE, "rojo": RED}[pace_state]
     y += 8
     body += t(25, y, f"Uso incluido del plan: ~{fmt(pct)} %", 12, color, "600")
+    body += t(W - 25, y, f"previsto día {NOW.day}: {fmt(expected_pct)} %", 12, MUTED, "400", "end")
     y += 10
     body += f'<rect x="25" y="{y}" width="{W - 50}" height="8" rx="4" fill="#2a2e42"/>'
     body += (f'<rect x="25" y="{y}" width="{(W - 50) * min(pct, 100) / 100:.1f}" '
              f'height="8" rx="4" fill="{color}"/>')
-    h = y + 25
+    mx = 25 + (W - 50) * expected_pct / 100
+    body += f'<rect x="{mx - 1:.1f}" y="{y - 3}" width="2" height="14" fill="{TITLE}"/>'
+    y += 30
+    body += f'<circle cx="31" cy="{y - 4}" r="6" fill="{color}"/>'
+    body += t(45, y, f"Ritmo del mes: {fmt(pace)} % de lo previsto", 12, color, "600")
+    h = y + 18
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}">'
        f'<rect width="{W}" height="{h}" rx="4.5" fill="{BG}"/>{body}</svg>\n')
