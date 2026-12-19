@@ -1,8 +1,10 @@
 ## Mis Badges
 
-Estado del último despliegue de cada proyecto con CI/CD (se actualiza cada 15 min; los repos nuevos salen solos).
+Minutos de GitHub Actions del mes y estado del último despliegue de cada proyecto con CI/CD (se actualiza cada 15 min; los repos nuevos salen solos).
 
 <div align="center">
+
+![GitHub Actions este mes](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/actions-usage.svg)
 
 <!-- BADGES:START -->
 [![airflow-server](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/airflow-server.svg)](https://github.com/juanluisacebal/airflow-server/actions/workflows/deploy.yml)
