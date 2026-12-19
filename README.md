@@ -27,16 +27,16 @@ Minutos de GitHub Actions del mes y estado del último despliegue de cada proyec
 [![mlflow](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/mlflow.svg)](https://github.com/juanluisacebal/com.juanluisacebal.mlflow/actions/workflows/deploy.yml)
 [![es.pazyesperanzaalbacete](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/es.pazyesperanzaalbacete.svg)](https://github.com/juanluisacebal/es.pazyesperanzaalbacete/actions/workflows/deploy.yml)
 [![es.pazyesperanzaalbacete-espejo](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/es.pazyesperanzaalbacete-espejo.svg)](https://github.com/juanluisacebal/es.pazyesperanzaalbacete/actions/workflows/espejo.yml)
-[![infra](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra.svg)](https://github.com/juanluisacebal/infra/actions/workflows/desplegar.yml)
+[![infra](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra.svg)](https://github.com/juanluisacebal/infra/actions/workflows/validar.yml)
 [![infra-alta-servidor](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-alta-servidor.svg)](https://github.com/juanluisacebal/infra/actions/workflows/alta-servidor.yml)
 [![infra-amplify](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-amplify.svg)](https://github.com/juanluisacebal/infra/actions/workflows/amplify.yml)
 [![infra-aplicar](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-aplicar.svg)](https://github.com/juanluisacebal/infra/actions/workflows/aplicar.yml)
+[![infra-desplegar](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-desplegar.svg)](https://github.com/juanluisacebal/infra/actions/workflows/desplegar.yml)
 [![infra-failover](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-failover.svg)](https://github.com/juanluisacebal/infra/actions/workflows/failover.yml)
 [![infra-imagen-nodo](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-imagen-nodo.svg)](https://github.com/juanluisacebal/infra/actions/workflows/imagen-nodo.yml)
 [![infra-reconciliar](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-reconciliar.svg)](https://github.com/juanluisacebal/infra/actions/workflows/reconciliar.yml)
 [![infra-reloj](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-reloj.svg)](https://github.com/juanluisacebal/infra/actions/workflows/reloj.yml)
 [![infra-vaciar-servidor](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-vaciar-servidor.svg)](https://github.com/juanluisacebal/infra/actions/workflows/vaciar-servidor.yml)
-[![infra-validar](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-validar.svg)](https://github.com/juanluisacebal/infra/actions/workflows/validar.yml)
 [![infra-vigilante](https://raw.githubusercontent.com/juanluisacebal/juanluisacebal/output/badges/infra-vigilante.svg)](https://github.com/juanluisacebal/infra/actions/workflows/vigilante.yml)
 <!-- BADGES:END -->
 
