@@ -27,6 +27,7 @@ import os
 import subprocess
 import sys
 from html import escape
+from zoneinfo import ZoneInfo
 
 USER, OUT = sys.argv[1], sys.argv[2]
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -45,6 +46,11 @@ def gh(path: str):
 
 def fmt(n: float) -> str:
     return f"{round(n):,}".replace(",", ".")
+
+
+def fmt1(n: float) -> str:
+    """One decimal: early in the month a whole day is only about 3 % of the allowance."""
+    return f"{n:.1f}".replace(".", ",")
 
 
 report = gh(f"users/{USER}/settings/billing/usage?year={NOW.year}&month={NOW.month}")
@@ -116,6 +122,8 @@ def t(x, y, s, size=14, fill=TEXT, weight="400", anchor="start"):
 
 
 body = t(25, 35, f"GitHub Actions · {month}", 18, TITLE, "600")
+updated = NOW.astimezone(ZoneInfo("Europe/Madrid"))
+body += t(W - 25, 35, f"{updated:%d/%m %H:%M}", 11, MUTED, "400", "end")
 if report is None:
     body += t(25, 75, "Sin datos de uso este mes", 14, MUTED)
     h = 100
@@ -134,8 +142,8 @@ else:
     # Within +-20 % of it is orange, above is red, below is green.
     color = {"verde": GREEN, "naranja": ORANGE, "rojo": RED}[pace_state]
     y += 8
-    body += t(25, y, f"Uso incluido del plan: ~{fmt(pct)} %", 12, color, "600")
-    body += t(W - 25, y, f"previsto día {NOW.day}: {fmt(expected_pct)} %", 12, MUTED, "400", "end")
+    body += t(25, y, f"Uso incluido del plan: ~{fmt1(pct)} %", 12, color, "600")
+    body += t(W - 25, y, f"previsto día {NOW.day}: {fmt1(expected_pct)} %", 12, MUTED, "400", "end")
     y += 10
     body += f'<rect x="25" y="{y}" width="{W - 50}" height="8" rx="4" fill="#2a2e42"/>'
     body += (f'<rect x="25" y="{y}" width="{(W - 50) * min(pct, 100) / 100:.1f}" '
