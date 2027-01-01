@@ -48,6 +48,8 @@ submodule_repos() {
 trabajos=$(submodule_repos GIT_TRABAJOS) || { echo "No se pudo leer GIT_TRABAJOS/.gitmodules" >&2; exit 1; }
 [ -n "$trabajos" ] || { echo "GIT_TRABAJOS no tiene submódulos: algo va mal" >&2; exit 1; }
 EXCLUDE="$SELF"$'\n'"GIT_TRABAJOS"$'\n'"$trabajos"
+# Repos propios que no deben salir en el perfil público.
+EXCLUDE+=$'\n'"pr-scanner"$'\n'"airflow_mis_dags_privado"
 for t in $trabajos; do
   gh api "repos/$OWNER/$t" --silent || { echo "Sin acceso a $OWNER/$t" >&2; exit 1; }
   # Un repo de trabajo sin .gitmodules no tiene submódulos: no es un error.
