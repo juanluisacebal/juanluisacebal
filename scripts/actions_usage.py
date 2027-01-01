@@ -12,9 +12,9 @@ allowance is in dollars ($12 Free, $18 Pro: 2,000 / 3,000 Linux minutes at $0.00
 only private repos spend it, so the bar is the gross amount of the private repos over
 that allowance (that way macOS, Windows and ARM minutes weigh what they cost).
 A traffic light compares it with the month's pace: on day D of N, D/N of the allowance
-is "on pace"; within +-20 % of that is orange, above red, below green. It is a
-slight overestimate: GitHub also counts some private-repo usage as free (in 12/2026 the
-billing page said $17.32 of the $18 used while this gave $19.36).
+is "on pace"; within +-20 % of that is orange, above red, below green. The report also
+carries the Dependabot and Pages runs, which GitHub does not charge to the allowance, so
+their cost is worked out from their jobs and taken off.
 Self-hosted runners are not in the report.
 
 Usage: GH_TOKEN=... python3 scripts/actions_usage.py <user> <output_folder>
@@ -23,9 +23,11 @@ Env: ACTIONS_INCLUDED_USD overrides the monthly allowance in dollars (default: b
 import calendar
 import datetime as dt
 import json
+import math
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from html import escape
 from zoneinfo import ZoneInfo
 
@@ -34,6 +36,7 @@ NOW = dt.datetime.now(dt.timezone.utc)
 MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
           "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 INCLUDED_USD_BY_PLAN = {"free": 12.0, "pro": 18.0}
+LINUX_USD = 0.006  # per minute; Dependabot and Pages run on standard Linux
 
 
 def gh(path: str):
@@ -87,6 +90,34 @@ for i in items:
     if repo not in public:
         billable += float(i.get("grossAmount", 0) or 0)
 
+
+
+def free_usd(repo: str) -> float:
+    """Dollars of this month's Dependabot and Pages runs of a repo: in the report, but free."""
+    usd = 0.0
+    since = f"{NOW.year}-{NOW.month:02d}-01"
+    for page in range(1, 11):
+        runs = (gh(f"repos/{USER}/{repo}/actions/runs?event=dynamic&created=%3E%3D{since}"
+                   f"&per_page=100&page={page}") or {}).get("workflow_runs", [])
+        for run in runs:
+            if not run["path"].startswith(("dynamic/dependabot/", "dynamic/pages/")):
+                continue
+            jobs = gh(f"repos/{USER}/{repo}/actions/runs/{run['id']}/jobs?filter=all&per_page=100") or {}
+            for job in jobs.get("jobs", []):
+                if job.get("runner_name") and job.get("completed_at"):
+                    start, end = (dt.datetime.fromisoformat(job[k].replace("Z", "+00:00"))
+                                  for k in ("started_at", "completed_at"))
+                    usd += math.ceil((end - start).total_seconds() / 60) * LINUX_USD
+        if len(runs) < 100:
+            break
+    return usd
+
+
+used_private = {(i.get("repositoryName") or "").split("/")[-1] for i in items} - public - {""}
+with ThreadPoolExecutor(8) as pool:
+    free = sum(pool.map(free_usd, sorted(used_private)))
+billable = max(0.0, billable - free)
+
 plan = ((gh("user") or {}).get("plan") or {}).get("name", "free")
 included = float(os.environ.get("ACTIONS_INCLUDED_USD") or INCLUDED_USD_BY_PLAN.get(plan, 12.0))
 pct = 100 * billable / included if included else 0
@@ -98,7 +129,7 @@ pace = 100 * pct / expected_pct              # 100 = exactly on pace
 pace_state = "verde" if pace < 80 else "naranja" if pace <= 120 else "rojo"
 
 print(f"actions: report={'ok' if report is not None else 'error'} items={len(items)} "
-      f"total={total:.0f} billable_usd={billable:.2f} plan={plan} included_usd={included} pct={pct:.1f}")
+      f"total={total:.0f} billable_usd={billable:.2f} free_usd={free:.2f} plan={plan} included_usd={included} pct={pct:.1f}")
 print(f"pace: day {NOW.day}/{days} expected={expected_pct:.1f}% pace={pace:.0f}% -> {pace_state}")
 print("top:", top)  # public names only
 amounts = {k: round(sum(float(i.get(k, 0) or 0) for i in items), 2)
