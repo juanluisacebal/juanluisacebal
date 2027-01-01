@@ -2,7 +2,7 @@
 # Genera un SVG (en badges/) por cada workflow de los repos propios con CI/CD, con el
 # estado de su último run. Los repos se descubren solos: cualquier repo propio no archivado
 # y que no sea fork con algún workflow activo en .github/workflows sale con sus badges. Se excluyen este mismo repo y los repos
-# de trabajo, que son los submódulos de GIT_TRABAJOS en key (y sus submódulos).
+# de trabajo: el repo GIT_TRABAJOS, sus submódulos y los submódulos de estos.
 # Además escribe badges/list.tsv (id, etiqueta, repo, workflow) para generar el README.
 #
 # Necesita `gh` autenticado (GH_TOKEN) con un token que pueda listar los repos y leer su
@@ -28,33 +28,32 @@ OVERRIDES=(
   "com.juanluisacebal.admin-panel|admin-panel|Admin panel|deploy.yml"
   "chooseyourbed-com|chooseyourbed|ChooseYourBed|deploy.yml"
   "reserva-tu-vuelo|reserva-tu-vuelo|Reserva tu vuelo|deploy.yml"
-  "mis-apps-macos|nexo-remote|Nexo Remote|nexo.yml"
+  "mis-apps-apple|nexo-remote|Nexo Remote|nexo.yml"
   "juanluisacebal.com-astro|web-astro|juanluisacebal.com|deploy.yml"
   "streamlit-apps|streamlit-apps|Streamlit apps|deploy.yml"
   "com.juanluisacebal.n8n|n8n|n8n|deploy.yml"
   "com.juanluisacebal.openclaw|openclaw|OpenClaw|deploy.yml"
 )
 
-# Nombres de repo de los submódulos de $1 (solo los de rutas que empiezan por $2, si se da).
+# Nombres de repo de los submódulos de $1.
 submodule_repos() {
   gh api "repos/$OWNER/$1/contents/.gitmodules" -H "Accept: application/vnd.github.raw" \
-    | awk -v pre="$2" '
-        $1 == "path" { p = $3 }
-        $1 == "url"  { if (pre == "" || index(p, pre) == 1) {
-                         u = $3; sub(/\.git$/, "", u); sub(/\/$/, "", u)
-                         n = split(u, a, "/"); print a[n] } }'
+    | awk '$1 == "url" { u = $3; sub(/\.git$/, "", u); sub(/\/$/, "", u)
+                         n = split(u, a, "/"); print a[n] }'
 }
 
 # --- Repos de trabajo a excluir -------------------------------------------------------
 # Si no se pueden leer, se aborta: mejor dejar las badges de la vez anterior que publicar
 # repos de clientes.
-trabajos=$(submodule_repos key "GIT_TRABAJOS/") || { echo "No se pudo leer key/.gitmodules" >&2; exit 1; }
+trabajos=$(submodule_repos GIT_TRABAJOS) || { echo "No se pudo leer GIT_TRABAJOS/.gitmodules" >&2; exit 1; }
 [ -n "$trabajos" ] || { echo "GIT_TRABAJOS no tiene submódulos: algo va mal" >&2; exit 1; }
-EXCLUDE="$SELF"$'\n'"$trabajos"
+EXCLUDE="$SELF"$'\n'"GIT_TRABAJOS"$'\n'"$trabajos"
+# Repos propios que no deben salir en el perfil público.
+EXCLUDE+=$'\n'"pr-scanner"$'\n'"airflow_mis_dags_privado"
 for t in $trabajos; do
   gh api "repos/$OWNER/$t" --silent || { echo "Sin acceso a $OWNER/$t" >&2; exit 1; }
   # Un repo de trabajo sin .gitmodules no tiene submódulos: no es un error.
-  EXCLUDE+=$'\n'"$(submodule_repos "$t" "" 2>/dev/null || true)"
+  EXCLUDE+=$'\n'"$(submodule_repos "$t" 2>/dev/null || true)"
 done
 excluded() { grep -qxF "$1" <<<"$EXCLUDE"; }
 
